@@ -1,0 +1,525 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String               @id @default(uuid()) @db.Uuid
+  firstname           String               @db.VarChar(100)
+  lastname            String               @db.VarChar(100)
+  email               String               @unique @db.VarChar(255)
+  password            String               @db.VarChar(255)
+  picture             String?              @db.VarChar(255)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  lastConnected       DateTime?
+  disponability       Boolean              @default(true)
+  type                String               @default("physique")
+  role                String               @default("user")
+  monthlyDeclarations MonthlyDeclaration[]
+  missions            Mission[]            @relation("MissionConsultant")
+  events              Event[]              @relation("EventParticipants")
+  createdDemands      Demand[]             @relation("DemandCreator")
+  receivedDemands     Demand[]             @relation("DemandReceiver")
+  assignedTasks       Task[]               @relation("AssignedTasks")
+  createdTasks        Task[]               @relation("TaskCreator")
+  clientMissions      Mission[]            @relation("ClientMissions")
+  clientTasks         Task[]               @relation("ClientTasks")
+  assignedSubtasks    Subtask[]            @relation("AssignedSubtasks")
+
+  sentValidationRequests     ValidationRequest[] @relation("validationRequester")
+  receivedValidationRequests ValidationRequest[] @relation("validationReceiver")
+
+  consultant   User?   @relation("ConsultantClients", fields: [consultantId], references: [id])
+  consultantId String? @db.Uuid
+  clients      User[]  @relation("ConsultantClients")
+
+  clientProfile             Client? @relation("ClientUser")
+  collaboratorClientProfile Client? @relation("ClientCollaborator")
+
+  managedStaff Staff[] @relation("ManagerStaff") 
+  staffProfile Staff?  @relation("UserStaff") 
+  createdStaff Staff[] @relation("CreatorStaff") 
+
+  createdRoles Role[] @relation("RoleCreator")
+
+  logsAsActor  Log[] @relation("LogActor")
+  logsAsTarget Log[] @relation("LogTarget")
+
+  devisCreator Devis[] @relation("devisCreator")
+
+  validatedTasks Task[]     @relation("ValidatorTasks")
+  DevisSequence  Sequence[]
+
+  inboxes             Inbox[]       @relation("UserInboxes") 
+  adminInboxes        Inbox[]       @relation("AdminInboxes") 
+  createdInboxes      Inbox[]       @relation("InboxCreator")
+  inbox               Inbox[] 
+  messages            Message[]     @relation("UserMessages")
+
+  @@index([email])
+  @@index([consultantId])
+}
+
+model Staff {
+  id          String  @id @default(uuid()) @db.Uuid
+  title       String
+  phonePro    String
+  phone       String?
+  fax         String?
+  address     String
+  country     String
+  ville       String
+  departement String?
+  postalCode  String?
+  gender      String?
+
+  userId      String   @unique @db.Uuid 
+  managerId   String?  @db.Uuid 
+  createdById String   @db.Uuid
+  roleId      String?  @db.Uuid
+  isEnabled   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user    User  @relation("UserStaff", fields: [userId], references: [id], onDelete: Cascade) 
+  manager User? @relation("ManagerStaff", fields: [managerId], references: [id]) 
+  creator User  @relation("CreatorStaff", fields: [createdById], references: [id]) 
+  role    Role? @relation(fields: [roleId], references: [id])
+
+  @@index([roleId])
+  @@index([managerId])
+  @@index([createdById])
+}
+
+model Client {
+  id                             String    @id @default(uuid()) @db.Uuid
+  name                           String
+  denominationEntreprise         String?   @db.VarChar(255)
+  codeClient                     String?   @db.VarChar(100)
+  matriculeFiscal                String?   @db.VarChar(100)
+  matriculeFiscal2               String?   @db.VarChar(100)
+  identifiantUnique              String?   @db.VarChar(100)
+  formeJuridique                 String?   @db.VarChar(100)
+  capitalSocial                  Float?
+  rne                            String?   @db.VarChar(100)
+  adresseSiege                   String?   @db.VarChar(255)
+  adresseUsine                   String?   @db.VarChar(255)
+  secteur                        String?   @db.VarChar(100)
+  activite                       String?   @db.VarChar(255)
+  secteurActivite                String?   @db.VarChar(255)
+  avantagesFiscaux               String?   @db.VarChar(255)
+  natureFiscale                  String?   @db.VarChar(255)
+  organismeOctroi                String?   @db.VarChar(255)
+  dateOctroi                     DateTime?
+  dateEntreeActivite             DateTime?
+  regimeSecuSociale              String?   @db.VarChar(255)
+  numeroSecuriteSociale          String?   @db.VarChar(100)
+  tauxCnss                       Float?
+  tauxAccidentTravail            Float?
+  affiliationSociale             String?   @db.VarChar(255)
+  dateAffiliationSecuriteSociale DateTime?
+  avantagesSociaux               String?   @db.VarChar(255)
+  natureSociale                  String?   @db.VarChar(255)
+  dateDepartSociale              DateTime?
+  dateFinSociale                 DateTime?
+  dateDemarrage                  DateTime?
+  dateOctroiAutorisation         DateTime?
+  natureAutorisation             String?   @db.VarChar(255)
+  ficheInvestissement            String?   @db.VarChar(255)
+  dirigeantsSociaux              String?
+  nomDirigeant                   String?   @db.VarChar(255)
+  prenomDirigeant                String?   @db.VarChar(255)
+  fonctionDirigeant              String?   @db.VarChar(255)
+  pieceID                        String?   @db.VarChar(100)
+  numeroPieceID                  String?   @db.VarChar(100)
+  telDirigeant                   String?   @db.VarChar(20)
+  faxDirigeant                   String?   @db.VarChar(20)
+  gsmDirigeant                   String?   @db.VarChar(20)
+  dateNaissance                  DateTime?
+  dureeMandat                    String?   @db.VarChar(100)
+  langueContact                  String?   @db.VarChar(100)
+  contact1                       String?   @db.VarChar(255)
+  fonction1                      String?   @db.VarChar(255)
+  tel1                           String?   @db.VarChar(20)
+  fax1                           String?   @db.VarChar(20)
+  gsm1                           String?   @db.VarChar(20)
+  emailInstitutionnel1           String?   @db.VarChar(255)
+  contact2                       String?   @db.VarChar(255)
+  fonction2                      String?   @db.VarChar(255)
+  tel2                           String?   @db.VarChar(20)
+  fax2                           String?   @db.VarChar(20)
+  gsm2                           String?   @db.VarChar(20)
+  emailInstitutionnel2           String?   @db.VarChar(255)
+  regimeChange                   String?   @db.VarChar(255)
+  nombreEtablissements           Int?
+  attestation                    String?   @db.VarChar(255)
+  dateDepart                     DateTime?
+  dateFin                        DateTime?
+  natureMission                  String?   @db.VarChar(255)
+  autorisationBCT                String?   @db.VarChar(255)
+  dateConclusion                 DateTime?
+  dateDepartAffaire              DateTime?
+  dateFinAffaire                 DateTime?
+  valableAu                      DateTime?
+  valableDu                      DateTime?
+  renouvellement                 String?   @db.VarChar(255)
+  documentsAssocies              String[]
+  otherInfo                      String[]
+  phone                          String?   @db.VarChar(20)
+  nature                         String?   @db.VarChar(255)
+  userId                         String    @unique @db.Uuid
+  user                           User      @relation("ClientUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  collaboratorId String? @unique @db.Uuid
+  collaborator   User?   @relation("ClientCollaborator", fields: [collaboratorId], references: [id])
+
+  devis    Devis[]        @relation("ClientDevis")
+  factures Facture[]      @relation("ClientInvoices")
+  avoirs   FactureAvoir[] @relation("ClientCreditNotes")
+}
+
+model Mission {
+  id          String   @id @default(uuid()) @db.Uuid
+  title       String
+  description String?
+  type        String
+  status      String   @default("pending") 
+  cost        Float?
+  files       String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  progress    Float    @default(0) 
+
+  userId   String @db.Uuid
+  user     User   @relation("MissionConsultant", fields: [userId], references: [id])
+  demandId String @db.Uuid
+  demand   Demand @relation(fields: [demandId], references: [id])
+  clientId String @db.Uuid
+  client   User   @relation("ClientMissions", fields: [clientId], references: [id])
+  tasks    Task[]
+
+  @@index([userId])
+  @@index([demandId])
+  @@index([clientId])
+}
+
+model Task {
+  id            String    @id @default(uuid()) @db.Uuid
+  title         String
+  description   String?
+  status        String    @default("todo") 
+  startDate     DateTime?
+  dueDate       DateTime?
+  estimatedTime String?
+  importance    String? 
+  progress      Float     @default(0) 
+  files         String[]
+  links         String[]
+
+  feeEstimate  Float? 
+  billableFee  Float? 
+  costEstimate Float? 
+
+  validationType     String?            @default("none") 
+  requiresValidation Boolean            @default(false)
+  isValidated        Boolean            @default(false)
+  validationDate     DateTime?
+  validationRequest  ValidationRequest? @relation("validationTask")
+
+  isCalendarEvent Boolean @default(false)
+  calendarEventId String?
+
+  missionId     String?   @db.Uuid
+  mission       Mission?  @relation(fields: [missionId], references: [id])
+  creatorId     String    @db.Uuid
+  creator       User      @relation("TaskCreator", fields: [creatorId], references: [id])
+  clientId      String?   @db.Uuid
+  client        User?     @relation("ClientTasks", fields: [clientId], references: [id])
+  validatorId   String?   @db.Uuid
+  validator     User?     @relation("ValidatorTasks", fields: [validatorId], references: [id])
+  assignedUsers User[]    @relation("AssignedTasks")
+  subtasks      Subtask[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([missionId])
+  @@index([creatorId])
+  @@index([clientId])
+}
+
+model Subtask {
+  id          String   @id @default(uuid()) @db.Uuid
+  title       String
+  description String?
+  order       Int      @default(0)
+  completed   Boolean  @default(false)
+  files       String[]
+  taskId      String   @db.Uuid
+  task        Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  assignedUserId String? @db.Uuid
+  assignedUser   User?   @relation("AssignedSubtasks", fields: [assignedUserId], references: [id])
+
+  isValidated       Boolean            @default(false)
+  validationDate    DateTime?
+  validationRequest ValidationRequest? @relation("validationSubtask")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([taskId])
+  @@index([assignedUserId])
+}
+
+model ValidationRequest {
+  id String @id @default(uuid()) @db.Uuid
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  requesterId  String @db.Uuid
+  requester    User   @relation("validationRequester", fields: [requesterId], references: [id])
+  supervisorId String @db.Uuid
+  supervisor   User   @relation("validationReceiver", fields: [supervisorId], references: [id])
+
+  subTaskId String?  @unique @db.Uuid
+  subTask   Subtask? @relation("validationSubtask", fields: [subTaskId], references: [id])
+  taskId    String?  @unique @db.Uuid
+  task      Task?    @relation("validationTask", fields: [taskId], references: [id])
+
+  status         String    @default("pending")
+  reason         String?
+  validationDate DateTime?
+
+  @@index([requesterId])
+  @@index([supervisorId])
+  @@index([subTaskId])
+  @@index([taskId])
+}
+
+model Demand {
+  id          String   @id @default(cuid()) @db.Uuid
+  title       String
+  description String?
+  files       String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  creatorId  String    @db.Uuid
+  creator    User      @relation("DemandCreator", fields: [creatorId], references: [id])
+  receiverId String    @db.Uuid
+  receiver   User      @relation("DemandReceiver", fields: [receiverId], references: [id])
+  missions   Mission[]
+
+  @@index([creatorId])
+  @@index([receiverId])
+}
+
+model Event {
+  id           String   @id @default(cuid())
+  title        String
+  description  String?
+  start        DateTime
+  end          DateTime
+  status       String
+  type         String   @default("regular")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  participants User[]   @relation("EventParticipants")
+}
+
+model MonthlyDeclaration {
+  id          String       @id @default(cuid())
+  status      String
+  userId      String       @db.Uuid
+  user        User         @relation(fields: [userId], references: [id])
+  invoiceRows InvoiceRow[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model InvoiceRow {
+  id                   String             @id @default(cuid())
+  invoiceNumber        String
+  date                 DateTime
+  currency             String
+  exchangeRate         Float
+  amount               Float
+  amountBeforeTax      Float
+  vatRate              Float
+  vat                  Float
+  totalAmount          Float
+  rs                   Float
+  expenseReimbursement Float
+  stamp                Float
+  netAmount            Float
+  advance              Float
+  total                Float
+  client               String
+  observations         String
+  bcUsed               String
+  authorizationNumber  String
+  authorizationDate    DateTime
+  request              String
+  attRs                String?
+  collectionDate       DateTime
+  regulationNature     String
+  regulationRef        String
+  clientCode           String
+  month                Int
+  monthlyDeclarationId String
+  monthlyDeclaration   MonthlyDeclaration @relation(fields: [monthlyDeclarationId], references: [id])
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique
+  permissions String[]
+
+  createdById String @db.Uuid
+  createdBy   User   @relation("RoleCreator", fields: [createdById], references: [id])
+
+  staff Staff[]
+
+  @@index([createdById])
+}
+
+model Log {
+  id        String   @id @default(uuid()) @db.Uuid
+  action    String 
+  message   String 
+  metadata  Json? 
+  createdAt DateTime @default(now())
+
+  actorId String @db.Uuid
+  actor   User   @relation("LogActor", fields: [actorId], references: [id])
+
+  targets User[] @relation("LogTarget")
+
+  @@index([actorId])
+  @@index([createdAt])
+}
+
+model Devis {
+  id                   String       @id @default(uuid()) @db.Uuid
+  ref                  String
+  clientId             String       @db.Uuid
+  client               Client       @relation("ClientDevis", fields: [clientId], references: [id])
+  creatorId            String       @db.Uuid()
+  creator              User         @relation("devisCreator", fields: [creatorId], references: [id])
+  dateValidation       DateTime
+  devise               String       @default("TND")
+  type                 String       @default("devis")
+  conditionDeReglement String
+  modeDeReglement      String
+  delaiLivraison       Int? 
+  dateLivraison        DateTime?
+  privateNote          String?
+  publicNote           String?
+  price                Float?
+  priceBeforeTax       Float?
+  priceTax             Float?
+  status               String?      @default("draft")
+  devisExtra           DevisExtra[] @relation("DevisExtraInfo")
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  devisId        String? @db.Uuid
+  devisBC        Devis?  @relation("DevisPOs", fields: [devisId], references: [id])
+  bonsDeCommande Devis[] @relation("DevisPOs")
+
+  facturesFromDevis Facture[] @relation("DevisInvoices")
+}
+
+model Sequence {
+  id         String @id @default(uuid()) @db.Uuid
+  year       Int
+  type       String
+  creatorId  String @db.Uuid
+  creator    User   @relation(fields: [creatorId], references: [id])
+  currentSeq Int
+}
+
+model DevisExtra {
+  id          String  @id @default(uuid()) @db.Uuid
+  designation String?
+  qte         Int?
+  price       Float?
+  tva         Int?
+  devisId     String? @db.Uuid
+  devis       Devis?  @relation("DevisExtraInfo", fields: [devisId], references: [id])
+}
+
+model Facture {
+  id       String  @id @default(uuid()) @db.Uuid
+  ref      Int     @unique @default(autoincrement())
+  clientId String? @db.Uuid
+  client   Client? @relation("ClientInvoices", fields: [clientId], references: [id])
+
+  devisId String? @db.Uuid
+  devis   Devis?  @relation("DevisInvoices", fields: [devisId], references: [id])
+  poId    String? @db.Uuid
+
+  dateEmission DateTime  @default(now())
+  dueDate      DateTime?
+  totalAmount  Float?
+  relationType String?
+  notes        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  avoirs FactureAvoir[] @relation("InvoiceCreditNotes")
+}
+
+model FactureAvoir {
+  id  String @id @default(uuid()) @db.Uuid
+  ref Int    @unique @default(autoincrement())
+
+  factureId String  @db.Uuid
+  facture   Facture @relation("InvoiceCreditNotes", fields: [factureId], references: [id])
+
+  clientId String @db.Uuid
+  client   Client @relation("ClientCreditNotes", fields: [clientId], references: [id])
+
+  dateAvoir DateTime @default(now())
+  reason    String?
+  amount    Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Inbox {
+  id                  String     @id @default(cuid())
+  isGroup             Boolean
+  title               String?
+  image               String?
+  isPublic            Boolean?
+  isConsultantGroup   Boolean? @default(false)
+  members             User[]     @relation("UserInboxes") 
+  messages            Message[]
+  creator             User       @relation("InboxCreator", fields: [creatorId], references: [id]) 
+  creatorId           String     @db.Uuid
+  adminUsers          User[]     @relation("AdminInboxes")
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+  lastMessage         String?
+  lastMessageDate     DateTime?
+  lastMessageSender   User?      @relation(fields: [lastMessageSenderId], references: [id]) 
+  lastMessageSenderId String?    @db.Uuid
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  content   String?
+  senderId  String    @db.Uuid
+  sender    User     @relation(fields: [senderId], references: [id], name: "UserMessages")
+  inboxId   String
+  inbox     Inbox    @relation(fields: [inboxId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  files     String[]
+}

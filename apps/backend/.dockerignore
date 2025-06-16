@@ -1,0 +1,7 @@
+# Ignore unnecessary files
+node_modules
+dist
+
+# Allow backend-specific files
+!apps/backend/node_modules
+!apps/backend/dist

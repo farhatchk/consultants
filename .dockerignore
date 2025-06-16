@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/dist
+.git
+**/.env*
+**/.turbo
+**/.cache
+
+# Don't ignore package files and production env files
+!**/package.json
+!**/pnpm-lock.yaml
+!**/turbo.json
+!**/tsconfig*.json
+!apps/backend/.env.production
+!apps/frontend/.env.production

@@ -1,0 +1,30 @@
+{
+  "name": "consultants",
+  "private": true,
+  "scripts": {
+    "generate:types": "npx graphql-codegen",
+    "build:shared": "pnpm generate:types && pnpm --filter @consultant/graphql-types build",
+    "update:frontend": "pnpm --filter consultant-frontend install",
+    "refresh:frontend": "pnpm generate:types && pnpm build:shared && pnpm update:frontend",
+    "start:front": "pnpm --filter consultant-frontend run dev",
+    "start:back": "pnpm --filter consultant-backend start:dev",
+    "start": "run-p start:back start:front",
+    "build": "pnpm generate:types && pnpm build:shared && turbo build",
+    "dev": "turbo dev",
+    "clean": "turbo clean",
+    "lint": "turbo lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "^5.0.3",
+    "@graphql-codegen/typescript": "^4.1.2",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^3.2.5",
+    "turbo": "^2.3.3",
+    "typescript": "5.5.4"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=18"
+  }
+}

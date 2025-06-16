@@ -1,0 +1,205 @@
+<html>
+
+  <head>
+    <meta charset='UTF-8' />
+    <title>{{title}}</title>
+    <style>
+      @page { size: A4; margin: 20mm 15mm 30mm 15mm; } * { margin: 0; padding:
+      0; box-sizing: border-box; } body { font-family: Arial, sans-serif;
+      font-size: 12px; line-height: 1.4; color: #333; } .header { display: flex;
+      justify-content: space-between; margin-bottom: 30px; padding-bottom: 20px;
+      border-bottom: 2px solid #eee; } .title { font-size: 24px; font-weight:
+      bold; color: #2c3e50; margin-bottom: 20px; } .info-section { background:
+      #f8f9fa; padding: 15px; border-radius: 5px; flex: 1; margin-right: 20px; }
+      .client-section { background: #f8f9fa; padding: 15px; border-radius: 5px;
+      flex: 1; } .section-title { font-size: 14px; font-weight: bold;
+      margin-bottom: 10px; color: #2c3e50; } .info-row { margin-bottom: 5px; }
+      .info-label { font-weight: bold; display: inline-block; width: 80px; }
+      .articles-section { margin: 30px 0; } .articles-title { font-size: 16px;
+      font-weight: bold; margin-bottom: 15px; color: #2c3e50; } .articles-table
+      { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+      .articles-table th { background: #34495e; color: white; padding: 10px 8px;
+      text-align: left; font-weight: bold; border: 1px solid #2c3e50; }
+      .articles-table td { padding: 8px; border: 1px solid #ddd; text-align:
+      left; } .articles-table tr:nth-child(even) { background: #f8f9fa; }
+      .text-right { text-align: right !important; } .text-center { text-align:
+      center !important; } /* Footer positioning */ .page-content { min-height:
+      calc(100vh - 100px); display: flex; flex-direction: column; }
+      .articles-container { flex: 1; } .totals-section { margin-top: auto;
+      padding-top: 20px; border-top: 2px solid #eee; } .totals-table { width:
+      50%; margin-left: auto; border-collapse: collapse; } .totals-table td {
+      padding: 8px 15px; border-bottom: 1px solid #eee; } .totals-table .label {
+      font-weight: bold; text-align: right; width: 60%; white-space: nowrap; }
+      .totals-table .amount { text-align: right; width: 40%; } .total-final {
+      font-weight: bold; font-size: 14px; border-top: 2px solid #2c3e50
+      !important; background: #f8f9fa; } /* Page break handling */ .page-break {
+      page-break-before: always; } .no-break { page-break-inside: avoid; } /*
+      Notes section */ .notes-section { margin-top: 30px; display: flex; gap:
+      20px; } .note-box { flex: 1; background: #f8f9fa; padding: 15px;
+      border-radius: 5px; } .note-title { font-weight: bold; margin-bottom:
+      10px; color: #2c3e50; } /* Ensure totals always at bottom */ @media print
+      { .totals-section { position: fixed; bottom: 0; right: 0; width: 50%;
+      background: white; padding: 10px; border-top: 2px solid #eee; }
+      .articles-container { margin-bottom: 150px; } }
+    </style>
+  </head>
+
+  <body>
+    <div class='page-content'>
+      <div class='title'>{{title}}</div>
+
+      <div class='header'>
+        <div class='info-section'>
+          <div class='section-title'>Informations</div>
+          <div class='info-row'>
+            <span class='info-label'>Référence:</span>
+            {{devis.ref}}
+          </div>
+          <div class='info-row'>
+            <span class='info-label'>Date:</span>
+            {{formatDate devis.dateValidation}}
+          </div>
+          <div class='info-row'>
+            <span class='info-label'>Condition:</span>
+            {{devis.conditionDeReglement}}
+          </div>
+          <div class='info-row'>
+            <span class='info-label'>Mode:</span>
+            {{devis.modeDeReglement}}
+          </div>
+          {{#if devis.delaiLivraison}}
+            <div class='info-row'>
+              <span class='info-label'>Délai:</span>
+              {{devis.delaiLivraison}}
+              jours
+            </div>
+          {{/if}}
+          {{#if devis.dateLivraison}}
+            <div class='info-row'>
+              <span class='info-label'>Livraison:</span>
+              {{formatDate devis.dateLivraison}}
+            </div>
+          {{/if}}
+        </div>
+
+        <div class='client-section'>
+          <div class='section-title'>Client</div>
+
+          <div class='info-row'>
+            <span class='info-label'>Nom:</span>
+            {{devis.client.name}}
+          </div>
+
+          <div class='info-row'>
+            <span class='info-label'>Email:</span>
+            {{#if devis.client.user.email}}
+              {{devis.client.user.email}}
+            {{else}}
+              –
+            {{/if}}
+          </div>
+
+          <div class='info-row'>
+            <span class='info-label'>Adresse:</span>
+            {{#if devis.client.address}}
+              {{devis.client.address}}
+            {{else}}
+              –
+            {{/if}}
+          </div>
+
+          <div class='info-row'>
+            <span class='info-label'>Téléphone:</span>
+            {{#if devis.client.phone}}
+              {{devis.client.phone}}
+            {{else}}
+              –
+            {{/if}}
+          </div>
+        </div>
+      </div>
+
+      <!-- Articles Section -->
+      <div class='articles-container'>
+        <div class='articles-section'>
+          <div class='articles-title'>Articles</div>
+
+          <table class='articles-table'>
+            <thead>
+              <tr>
+                <th>Désignation</th>
+                <th class='text-center'>Quantité</th>
+                <th class='text-right'>Prix</th>
+                <th class='text-center'>TVA</th>
+                <th class='text-right'>Total TVA</th>
+                <th class='text-right'>Prix hors taxe</th>
+                <th class='text-right'>Prix total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each devis.devisExtra}}
+                <tr>
+                  <td>{{this.designation}}</td>
+                  <td class='text-center'>{{this.qte}}</td>
+                  <td class='text-right'>{{formatCurrency this.price}}</td>
+                  <td class='text-center'>{{this.tva}}%</td>
+                  <td class='text-right'>{{formatCurrency
+                      (calculateTaxAmount this.price this.qte this.tva)
+                    }}</td>
+                  <td class='text-right'>{{formatCurrency
+                      (multiply this.price this.qte)
+                    }}</td>
+                  <td class='text-right'>{{formatCurrency
+                      (calculateTotalWithTax this.price this.qte this.tva)
+                    }}</td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- Totals Section -->
+      <div class='totals-section no-break'>
+        <table class='totals-table'>
+          <tr>
+            <td class='label'>Sous-total HT:</td>
+            <td class='amount'>{{formatCurrencyWithSign
+                devis.priceBeforeTax
+                devis.type
+                devis.devise
+              }}</td>
+          </tr>
+          <tr>
+            <td class='label'>Total TVA:</td>
+            <td class='amount'>{{formatCurrencyWithSign
+                devis.priceTax
+                devis.type
+                devis.devise
+              }}</td>
+          </tr>
+          {{#if (checkType devis.type 'invoice' 'facture_avoire')}}
+            <tr>
+              <td class='label'>Timbre:</td>
+              <td class='amount'>{{formatCurrencyWithSign
+                  1
+                  devis.type
+                  devis.devise
+                }}</td>
+            </tr>
+          {{/if}}
+          <tr class='total-final'>
+            <td class='label'>Total TTC:</td>
+            <td class='amount'>{{formatCurrencyWithSign
+                devis.price
+                devis.type
+                devis.devise
+              }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </body>
+
+</html>

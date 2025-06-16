@@ -1,0 +1,911 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CareerPathInput {
+  fromDate: String!
+  location: String!
+  title: String!
+  toDate: String!
+}
+
+type Client {
+  activite: String
+  adresseSiege: String
+  adresseUsine: String
+  affiliationSociale: String
+  attestation: String
+  autorisationBCT: String
+  avantagesFiscaux: String
+  avantagesSociaux: String
+  capitalSocial: Float
+  codeClient: String
+  collaborator: UserType
+  contact1: String
+  contact2: String
+  dateAffiliationSecuriteSociale: DateTime
+  dateConclusion: DateTime
+  dateDemarrage: DateTime
+  dateDepart: DateTime
+  dateDepartAffaire: DateTime
+  dateDepartSociale: DateTime
+  dateEntreeActivite: DateTime
+  dateFin: DateTime
+  dateFinAffaire: DateTime
+  dateFinSociale: DateTime
+  dateNaissance: DateTime
+  dateOctroi: DateTime
+  dateOctroiAutorisation: DateTime
+  denominationEntreprise: String
+  dirigeantsSociaux: String
+  documentsAssocies: [String!]
+  dureeMandat: String
+  emailInstitutionnel1: String
+  emailInstitutionnel2: String
+  fax1: String
+  fax2: String
+  faxDirigeant: String
+  ficheInvestissement: String
+  fonction1: String
+  fonction2: String
+  fonctionDirigeant: String
+  formeJuridique: String
+  gsm1: String
+  gsm2: String
+  gsmDirigeant: String
+  id: String!
+  identifiantUnique: String
+  langueContact: String
+  matriculeFiscal: String
+  matriculeFiscal2: String
+  name: String!
+  nature: String
+  natureAutorisation: String
+  natureFiscale: String
+  natureMission: String
+  natureSociale: String
+  nomDirigeant: String
+  nombreEtablissements: Int
+  numeroPieceID: String
+  numeroSecuriteSociale: String
+  organismeOctroi: String
+  otherInfo: [OtherInfoItem!]
+  phone: String
+  pieceID: String
+  prenomDirigeant: String
+  regimeChange: String
+  regimeSecuSociale: String
+  renouvellement: String
+  rne: String
+  secteur: String
+  secteurActivite: String
+  tauxAccidentTravail: Float
+  tauxCnss: Float
+  tel1: String
+  tel2: String
+  telDirigeant: String
+  user: UserType!
+  userId: String!
+  valableAu: DateTime
+  valableDu: DateTime
+}
+
+input CreateClientInput {
+  activite: String
+  adresseSiege: String
+  adresseUsine: String
+  affiliationSociale: String
+  attestation: String
+  autorisationBCT: String
+  avantagesFiscaux: String
+  avantagesSociaux: String
+  capitalSocial: Float
+  codeClient: String
+  collaboratorId: String
+  contact1: String
+  contact2: String
+  dateAffiliationSecuriteSociale: DateTime
+  dateConclusion: DateTime
+  dateDemarrage: DateTime
+  dateDepart: DateTime
+  dateDepartAffaire: DateTime
+  dateDepartSociale: DateTime
+  dateEntreeActivite: String
+  dateFin: DateTime
+  dateFinAffaire: DateTime
+  dateFinSociale: DateTime
+  dateNaissance: DateTime
+  dateOctroi: DateTime
+  dateOctroiAutorisation: DateTime
+  denominationEntreprise: String
+  dirigeantsSociaux: String
+  documentsAssocies: [Upload!]
+  dureeMandat: String
+  email: String!
+  emailInstitutionnel1: String
+  emailInstitutionnel2: String
+  fax1: String
+  fax2: String
+  faxDirigeant: String
+  ficheInvestissement: String
+  firstname: String!
+  fonction1: String
+  fonction2: String
+  fonctionDirigeant: String
+  formeJuridique: String
+  gsm1: String
+  gsm2: String
+  gsmDirigeant: String
+  identifiantUnique: String
+  langueContact: String
+  lastname: String!
+  matriculeFiscal: String
+  matriculeFiscal2: String
+  nature: String
+  natureAutorisation: String
+  natureFiscale: String
+  natureMission: String
+  natureSociale: String
+  nomDirigeant: String
+  nombreEtablissements: Int
+  numeroPieceID: String
+  numeroSecuriteSociale: String
+  organismeOctroi: String
+  otherInfo: [OtherInfoItemInput!]
+  password: String!
+  phone: String
+  pieceID: String
+  prenomDirigeant: String
+  regimeChange: String
+  regimeSecuSociale: String
+  renouvellement: String
+  rne: String
+  secteur: String
+  secteurActivite: String
+  tauxAccidentTravail: Float
+  tauxCnss: Float
+  tel1: String
+  tel2: String
+  telDirigeant: String
+  valableAu: DateTime
+  valableDu: DateTime
+}
+
+input CreateDemandInput {
+  description: String
+  files: [Upload!]
+  receiverId: String!
+  title: String!
+}
+
+input CreateDevisExtraInput {
+  designation: String!
+  price: Float
+  qte: Float!
+  tva: Float!
+}
+
+input CreateDevisInput {
+  clientId: String!
+  conditionDeReglement: String!
+  dateLivraison: DateTime
+  dateValidation: DateTime!
+  delaiLivraison: Int
+  devisExtra: [CreateDevisExtraInput!]
+  devisId: String
+  devise: String
+  modeDeReglement: String!
+  price: Float
+  priceBeforeTax: Float
+  priceTax: Float
+  privateNote: String
+  publicNote: String
+  type: String
+}
+
+input CreateEventInput {
+  clientId: String
+  description: String
+  end: DateTime!
+  start: DateTime!
+  status: String
+  title: String!
+  type: String
+}
+
+input CreateInboxInput {
+  adminIds: [String!]
+  image: Upload
+  isGroup: Boolean!
+  isPublic: Boolean
+  members: [String!]!
+  title: String
+}
+
+input CreateMessageInput {
+  content: String
+  files: [Upload!]
+  inboxId: String
+  receiverId: String
+}
+
+input CreateMissionInput {
+  clientId: String!
+  cost: Float
+  demandId: String!
+  description: String
+  files: [Upload!]
+  progress: Float
+  status: String
+  title: String!
+  type: MissionType!
+}
+
+input CreateMonthlyDeclarationInput {
+  invoiceRows: [InvoiceRowInput!]
+  status: String!
+}
+
+input CreateRoleInput {
+  name: String!
+  permissions: [String!]!
+}
+
+input CreateStaffInput {
+  address: String!
+  country: String!
+  departement: String
+  email: String!
+  fax: String
+  firstname: String!
+  gender: String
+  isEnabled: Boolean
+  lastname: String!
+  managerId: ID
+  password: String!
+  phone: String
+  phonePro: String!
+  postalCode: String
+  roleId: ID
+  title: String!
+  ville: String!
+}
+
+input CreateTaskInput {
+  assignedUserIds: [String!]
+  billableFee: Float
+  calendarEventId: String
+  clientId: String
+  costEstimate: Float
+  description: String
+  dueDate: DateTime
+  estimatedTime: String
+  feeEstimate: Float
+  files: [Upload!]
+  importance: String
+  isCalendarEvent: Boolean
+  isValidated: Boolean
+  links: [String!]!
+  missionId: String
+  progress: Float!
+  requiresValidation: Boolean
+  startDate: DateTime
+  status: String
+  subtasks: [SubtaskInput!]
+  title: String!
+  validationType: String
+  validatorId: String
+}
+
+input CreateUserInput {
+  consultantId: String
+  email: String!
+  firstname: String!
+  lastname: String!
+  location: LocationInput
+  password: String!
+  picture: Upload
+  role: String
+}
+
+input CreateValidationRequestInput {
+  reason: String
+  subTaskId: String
+  supervisorId: String
+  taskId: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Demand {
+  createdAt: DateTime!
+  creator: UserType!
+  description: String
+  files: [String!]!
+  id: String!
+  missions: [Mission!]!
+  receiver: UserType!
+  title: String!
+  updatedAt: DateTime!
+}
+
+type Devis {
+  client: Client!
+  clientId: String!
+  conditionDeReglement: String!
+  createdAt: DateTime!
+  creator: UserType!
+  creatorId: String!
+  dateLivraison: DateTime
+  dateValidation: DateTime!
+  delaiLivraison: Int
+  devisBC: Devis
+  devisExtra: [DevisExtra]
+  devise: String
+  id: String!
+  modeDeReglement: String!
+  price: Float
+  priceBeforeTax: Float
+  priceTax: Float
+  privateNote: String
+  publicNote: String
+  ref: String!
+  status: String
+  type: String
+  updatedAt: DateTime!
+}
+
+type DevisExtra {
+  designation: String
+  devisId: String
+  id: String!
+  price: Float
+  qte: Int
+  tva: Int
+}
+
+type Event {
+  description: String
+  end: DateTime!
+  id: String!
+  participants: [UserType!]
+  start: DateTime!
+  status: String
+  title: String!
+  type: String!
+}
+
+input FilterClientsInput {
+  search: String
+}
+
+input FilterEventsInput {
+  endDate: DateTime
+  search: String
+  startDate: DateTime
+  status: String
+  type: String
+  userId: String
+}
+
+input FilterTasksInput {
+  clientId: String
+  isValidated: Boolean
+  priority: String
+  requiresValidation: Boolean
+  search: String
+  staffId: String
+  status: String
+}
+
+type Inbox {
+  adminUsers: [UserType!]
+  createdAt: DateTime!
+  creator: UserType!
+  id: String!
+  image: String
+  isGroup: Boolean!
+  isPublic: Boolean
+  lastMessage: String
+  lastMessageDate: DateTime
+  lastMessageSender: UserType
+  members: [UserType!]!
+  messages: [Message!]
+  title: String
+  updatedAt: DateTime!
+}
+
+input InvoiceRowInput {
+  advance: Float!
+  amount: Float!
+  amountBeforeTax: Float!
+  attRs: String
+  authorizationDate: String!
+  authorizationNumber: String!
+  bcUsed: String!
+  client: String!
+  clientCode: String!
+  collectionDate: String!
+  currency: String!
+  date: String!
+  exchangeRate: Float!
+  expenseReimbursement: Float!
+  invoiceNumber: String!
+  month: Int!
+  netAmount: Float!
+  observations: String!
+  regulationNature: String!
+  regulationRef: String!
+  request: String!
+  rs: Float!
+  stamp: Float!
+  total: Float!
+  totalAmount: Float!
+  vat: Float!
+  vatRate: Float!
+}
+
+type InvoiceRowType {
+  advance: Float!
+  amount: Float!
+  amountBeforeTax: Float!
+  attRs: String
+  authorizationDate: String!
+  authorizationNumber: String!
+  bcUsed: String!
+  client: String!
+  clientCode: String!
+  collectionDate: String!
+  currency: String!
+  date: String!
+  exchangeRate: Float!
+  expenseReimbursement: Float!
+  id: String!
+  invoiceNumber: String!
+  month: Int!
+  netAmount: Float!
+  observations: String!
+  regulationNature: String!
+  regulationRef: String!
+  request: String!
+  rs: Float!
+  stamp: Float!
+  total: Float!
+  totalAmount: Float!
+  vat: Float!
+  vatRate: Float!
+}
+
+input LocationInput {
+  latitude: Float!
+  longitude: Float!
+}
+
+type Log {
+  action: String!
+  actor: UserType!
+  createdAt: DateTime!
+  id: ID!
+  message: String!
+  metadata: String
+  targets: [UserType!]
+}
+
+type Message {
+  content: String
+  createdAt: DateTime!
+  files: [String!]
+  id: String!
+  inboxId: String!
+  sender: UserType
+  senderId: String!
+}
+
+type Mission {
+  client: UserType!
+  cost: Float
+  createdAt: DateTime!
+  demand: Demand!
+  description: String
+  files: [String!]!
+  id: ID!
+  progress: Float!
+  status: String!
+  tasks: [Task!]!
+  title: String!
+  type: MissionType!
+  updatedAt: DateTime!
+  user: UserType!
+}
+
+enum MissionType {
+  OTHER
+  PERMANENTE
+  PONCTUELLE
+}
+
+type MonthlyDeclarationType {
+  createdAt: DateTime!
+  id: ID!
+  invoiceRows: [InvoiceRowType!]!
+  status: String!
+  updatedAt: DateTime!
+  userId: String!
+}
+
+type Mutation {
+  createCalendarEvent(eventId: String!, taskId: String!): Task!
+  createClient(createClientInput: CreateClientInput!): Client!
+  createDemand(input: CreateDemandInput!): Demand!
+  createDevis(data: CreateDevisInput!): Devis!
+  createEvent(data: CreateEventInput!): Event!
+  createInbox(createInboxInput: CreateInboxInput!): Inbox!
+  createMission(input: CreateMissionInput!): Mission!
+  createMonthlyDeclaration(input: CreateMonthlyDeclarationInput!, userId: String!): MonthlyDeclarationType!
+  createRole(input: CreateRoleInput!): Role!
+  createStaff(input: CreateStaffInput!): Staff!
+  createTask(input: CreateTaskInput!): Task!
+  createUser(createUserInput: CreateUserInput!): UserType!
+  createValidationRequest(input: CreateValidationRequestInput!): ValidationRequest!
+  deleteEvent(id: String!): Event!
+  deleteInbox(inboxId: String!): Inbox!
+  deleteMessage(messageId: String!, userId: String!): Message!
+  deleteRole(id: ID!): Role!
+  deleteStaff(id: ID!): Staff!
+  deleteTask(id: String!): Task!
+  deleteValidationRequest(id: String!): ValidationRequest!
+  generateDevisPdf(id: String!): String!
+  joinInbox(inboxId: String!): Inbox!
+  login(email: String!, password: String!): String!
+  removeDemand(id: String!): Demand!
+  removeDevis(id: String!): Devis!
+  removeInbox(inboxId: String!): Inbox!
+  removeMessage(messageId: String!): Message!
+  removeSubtaskFiles(fileUrl: String!, subtaskId: String!): Subtask!
+  removeUser(inboxId: String!, userId: String!): Inbox!
+  sendMessage(data: CreateMessageInput!): Message!
+  updateClient(id: String!, updateClientInput: CreateClientInput!): Client!
+  updateDemand(id: String!, input: CreateDemandInput!): Demand!
+  updateDevis(data: UpdateDevisInput!, id: String!): Devis!
+  updateEvent(data: CreateEventInput!, id: String!): Event!
+  updateInbox(inboxId: String!, input: UpdateInboxInput!): Inbox!
+  updateMission(input: CreateMissionInput!, missionId: String!): Mission!
+  updateMonthlyDeclaration(input: UpdateMonthlyDeclarationInput!): MonthlyDeclarationType!
+  updateRole(input: UpdateRoleInput!): Role!
+  updateStaff(id: String!, input: UpdateStaffInput!): Staff!
+  updateTask(id: String!, input: CreateTaskInput!): Task!
+  updateUser(id: String!, updateUserInput: UpdateUserInput!): UserType!
+  updateValidationRequest(id: String!, input: UpdateValidationRequestInput!): ValidationRequest!
+  uploadFile(file: Upload!): String!
+  uploadSubtaskFiles(files: [Upload!]!, subtaskId: String!): Subtask!
+}
+
+type OtherInfoItem {
+  name: String!
+  value: String!
+}
+
+input OtherInfoItemInput {
+  name: String!
+  value: String!
+}
+
+type PaginatedInboxes {
+  count: Float!
+  result: [Inbox!]!
+}
+
+type PaginatedMessage {
+  count: Float!
+  result: [Message!]!
+}
+
+type Query {
+  allDevis: [Devis!]!
+  allStaff: [Staff!]!
+  assignedTasks: [Task!]!
+  clientLogs: [Log!]!
+  clientTasks(clientId: String!): [Task!]!
+  clients: [Client!]!
+  demand(id: String!): Demand!
+  demands: [Demand!]!
+  demandsByCreator: [Demand!]!
+  demandsByReceiver: [Demand!]!
+  devisByCreator(type: String!): [Devis!]!
+  event(id: String!): Event!
+  events: [Event!]!
+  filterClients(filter: FilterClientsInput!): [Client!]!
+  filterEvents(filter: FilterEventsInput!): [Event!]!
+  filterTasks(filter: FilterTasksInput): [Task!]!
+  getClient(id: String!): Client!
+  getClientByUserId(userId: String!): Client!
+  getClients: [UserType!]!
+  getDeclarationsByStatus(status: String!): [MonthlyDeclarationType!]!
+  getInboxes(limit: Float!, page: Float!): PaginatedInboxes!
+  getMessages(inboxId: String!, limit: Float, page: Float): PaginatedMessage!
+  getMissionById(id: String!): Mission!
+  getMissionsByUser(userId: String!): [Mission!]!
+  getMonthlyDeclaration(id: String!): MonthlyDeclarationType
+  getMonthlyDeclarations: [MonthlyDeclarationType!]!
+  getUserById(id: String!): UserType!
+  getUserMonthlyDeclarations(userId: String!): [MonthlyDeclarationType!]!
+  inbox(inboxId: String!): Inbox!
+  inboxes(limit: Float, page: Float): PaginatedInboxes!
+  me: UserType!
+  missionTasks(missionId: String!): [Task!]!
+  myClients: [Client!]!
+  myEvents: [Event!]!
+  myInboxes(limit: Float, page: Float): PaginatedInboxes!
+  myLogs: [Log!]!
+  myStaff: [Staff!]!
+  myTasks: [Task!]!
+  myValidationRequests: [ValidationRequest!]!
+  ourInbox(receiverId: String!): Inbox
+  privateInboxes(limit: Float, page: Float): PaginatedInboxes!
+  receivedValidationRequests: [ValidationRequest!]!
+  role(id: ID!): Role!
+  roles: [Role!]!
+  searchInbox(input: SearchInboxInput!): Inbox
+  searchInboxByTitle(limit: Float, page: Float, title: String!): PaginatedInboxes!
+  staff(id: ID!): Staff!
+  staffByManager(managerId: ID!): [Staff!]!
+  staffLogs: [Log!]!
+  task(id: String!): Task!
+  tasks: [Task!]!
+  userByEmail(email: String!): UserType!
+  userEvents(userId: String!): [Event!]!
+  users: [UserType!]!
+  validationRequest(id: String!): ValidationRequest!
+  validationRequests: [ValidationRequest!]!
+}
+
+type Role {
+  createdBy: UserType!
+  createdById: String!
+  id: ID!
+  name: String!
+  permissions: [String!]!
+  staff: [Staff!]
+}
+
+input SearchInboxInput {
+  receiverId: String
+}
+
+type Staff {
+  address: String
+  country: String
+  createdAt: DateTime!
+  departement: String
+  fax: String
+  gender: String
+  id: ID!
+  isEnabled: Boolean!
+  manager: UserType
+  phone: String
+  phonePro: String
+  postalCode: String
+  role: Role
+  title: String
+  updatedAt: DateTime!
+  user: UserType
+  userId: String
+  ville: String
+}
+
+type Subscription {
+  inboxUpdated: Inbox!
+  messageAdded: Message!
+}
+
+type Subtask {
+  assignedUser: UserType
+  completed: Boolean!
+  createdAt: DateTime!
+  description: String
+  files: [String!]!
+  id: ID!
+  isValidated: Boolean!
+  order: Float!
+  task: Task!
+  title: String!
+  updatedAt: DateTime!
+  validationDate: DateTime
+  validationRequest: ValidationRequest
+}
+
+input SubtaskInput {
+  assignedUserId: String
+  completed: Boolean!
+  description: String
+  files: [Upload!]
+  isValidated: Boolean
+  order: Float
+  title: String!
+}
+
+input TarificationInput {
+  acceptedPaymentMethods: [String!]!
+  price: Float!
+  unit: String!
+}
+
+type TarificationType {
+  acceptedPaymentMethods: [String!]!
+  price: Float!
+  unit: String!
+}
+
+type Task {
+  assignedUsers: [UserType!]
+  billableFee: Float
+  calendarEventId: String
+  client: UserType
+  costEstimate: Float
+  createdAt: DateTime!
+  creator: UserType!
+  creatorId: String!
+  description: String
+  dueDate: DateTime
+  estimatedTime: String
+  feeEstimate: Float
+  files: [String!]!
+  id: ID!
+  importance: String
+  isCalendarEvent: Boolean!
+  isValidated: Boolean!
+  links: [String!]!
+  mission: Mission
+  progress: Float!
+  requiresValidation: Boolean!
+  startDate: DateTime
+  status: String!
+  subtasks: [Subtask!]!
+  title: String!
+  updatedAt: DateTime!
+  validationDate: DateTime
+  validationRequest: ValidationRequest
+  validationType: String
+  validator: UserType
+}
+
+input UpdateDevisExtraInput {
+  designation: String
+  id: String
+  price: Float
+  qte: Int
+  tva: Int
+}
+
+input UpdateDevisInput {
+  clientId: String
+  conditionDeReglement: String
+  dateLivraison: DateTime
+  dateValidation: DateTime
+  delaiLivraison: Int
+  devisExtra: [UpdateDevisExtraInput!]
+  devisId: String
+  devise: String
+  modeDeReglement: String
+  price: Float
+  priceBeforeTax: Float
+  priceTax: Float
+  privateNote: String
+  publicNote: String
+  status: String
+}
+
+input UpdateInboxInput {
+  image: Upload
+  title: String
+}
+
+input UpdateMonthlyDeclarationInput {
+  id: String!
+  invoiceRows: [InvoiceRowInput!]
+  status: String
+}
+
+input UpdateRoleInput {
+  id: ID!
+  name: String
+  permissions: [String!]
+}
+
+input UpdateStaffInput {
+  address: String
+  country: String
+  departement: String
+  email: String
+  fax: String
+  firstname: String
+  gender: String
+  isEnabled: Boolean
+  lastname: String
+  managerId: ID
+  password: String
+  phone: String
+  phonePro: String
+  postalCode: String
+  roleId: ID
+  title: String
+  ville: String
+}
+
+input UpdateUserInput {
+  consultantId: String
+  description: String
+  disponability: Boolean
+  email: String
+  enterprise: String
+  firstname: String
+  history: String
+  kidsSchool: String
+  languages: [String!]
+  lastConnected: DateTime
+  lastname: String
+  licenceNumber: String
+  location: LocationInput
+  numberOfKids: Float
+  password: String
+  picture: Upload
+  preferredActivities: [String!]
+  professionalCareer: [CareerPathInput!]
+  role: String
+  tarification: TarificationInput
+  yearsOfExperience: Float
+}
+
+input UpdateValidationRequestInput {
+  reason: String
+  status: String!
+  validationDate: DateTime
+}
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload
+
+type UserType {
+  clients: [UserType!]!
+  consultant: UserType
+  consultantId: String
+  description: String
+  disponability: Boolean!
+  email: String!
+  enterprise: String
+  firstname: String!
+  history: String
+  id: ID!
+  kidsSchool: String
+  languages: [String!]
+  lastConnected: DateTime
+  lastname: String!
+  licenceNumber: String
+  numberOfKids: Float
+  password: String!
+  picture: String
+  preferredActivities: [String!]
+  role: String!
+  tarification: TarificationType
+  yearsOfExperience: Float
+}
+
+type ValidationRequest {
+  createdAt: DateTime!
+  id: ID!
+  reason: String
+  requester: UserType
+  requesterId: String
+  status: String!
+  subTask: Subtask
+  subTaskId: String
+  supervisor: UserType
+  supervisorId: String
+  task: Task
+  taskId: String
+  updatedAt: DateTime!
+  validationDate: DateTime
+}

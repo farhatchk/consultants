@@ -1,0 +1,6 @@
+schema: apps/backend/src/schema.gql
+generates:
+  packages/graphql-types/src/index.ts:
+    plugins:
+      - typescript
+      - typescript-resolvers

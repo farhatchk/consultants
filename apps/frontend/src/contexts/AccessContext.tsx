@@ -57,6 +57,7 @@ export const AccessControlProvider: React.FC<{ children: React.ReactNode }> = ({
       { name: "Collaborateurs", href: "/user/staff" },
       { name: "Clients", href: "/user/clients" },
       { name: "Événements", href: "/user/events" },
+      { name: "Déclaration mensuelle", href: "/user/monthlyDeclaration" },
       {
         name: "Vente",
         href: "",
